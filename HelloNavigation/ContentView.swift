@@ -9,13 +9,31 @@ import SwiftUI
 
 struct ContentView: View {
     var body: some View {
-        VStack {
-            Image(systemName: "globe")
-                .imageScale(.large)
-                .foregroundStyle(.tint)
-            Text("Hello, world!")
+        NavigationStack {
+            VStack(spacing: 20) {
+                Text("Welcome")
+                    .font(.largeTitle)
+                    .fontWeight(.bold)
+                
+                NavigationLink("Go to Next View") {
+                    SecondView()
+                }
+                .buttonStyle(.borderedProminent)
+            }
+            .padding()
+            .navigationTitle("Home")
         }
-        .padding()
+    }
+}
+
+struct SecondView: View {
+    var body: some View {
+        VStack {
+            Text("Hello, SwiftUI Navigation!")
+                .font(.title)
+                .padding()
+        }
+        .navigationTitle("Second Screen")
     }
 }
 
